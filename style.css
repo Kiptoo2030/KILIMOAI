@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+<div class="col-md-7">
+
+<div class="card shadow">
+
+<div class="card-body text-center">
+
+<h2 class="text-success">
+
+🌿 Crop Disease Detection
+
+</h2>
+
+<p>
+
+Upload an image of a crop leaf
+for AI-based disease detection.
+
+</p>
+
+
+<form>
+
+<div class="mb-3">
+
+<input
+type="file"
+class="form-control"
+accept="image/*">
+
+</div>
+
+
+<button
+type="button"
+class="btn btn-success">
+
+Analyze Image
+
+</button>
+
+</form>
+
+
+<div class="alert alert-info mt-4">
+
+<strong>
+
+Module Status:
+
+</strong>
+
+CNN disease detection model
+will be integrated in the next
+development phase.
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

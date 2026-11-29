@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+<div class="col-md-8">
+
+<div class="card shadow">
+
+<div class="card-body">
+
+<p class="eyebrow mb-2">Crop intelligence</p>
+<h2 class="text-success">Tell us about your farm</h2>
+<p class="muted">Add seven conditions to receive a tailored crop recommendation.</p>
+
+
+<form method="POST">
+
+
+<div class="row">
+
+
+<div class="col-md-4 mb-3">
+
+<label>Nitrogen (N)</label>
+
+<input
+type="number"
+step="any"
+name="nitrogen"
+class="form-control"
+required>
+
+</div>
+
+
+<div class="col-md-4 mb-3">
+
+<label>Phosphorus (P)</label>
+
+<input
+type="number"
+step="any"
+name="phosphorus"
+class="form-control"
+required>
+
+</div>
+
+
+<div class="col-md-4 mb-3">
+
+<label>Potassium (K)</label>
+
+<input
+type="number"
+step="any"
+name="potassium"
+class="form-control"
+required>
+
+</div>
+
+
+<div class="col-md-6 mb-3">
+
+<label>Temperature (°C)</label>
+
+<input
+type="number"
+step="any"
+name="temperature"
+class="form-control"
+required>
+
+</div>
+
+
+<div class="col-md-6 mb-3">
+
+<label>Humidity (%)</label>
+
+<input
+type="number"
+step="any"
+name="humidity"
+class="form-control"
+required>
+
+</div>
+
+
+<div class="col-md-6 mb-3">
+
+<label>Soil pH</label>
+
+<input
+type="number"
+step="any"
+name="ph"
+class="form-control"
+required>
+
+</div>
+
+
+<div class="col-md-6 mb-3">
+
+<label>Rainfall (mm)</label>
+
+<input
+type="number"
+step="any"
+name="rainfall"
+class="form-control"
+required>
+
+</div>
+
+
+</div>
+
+
+<button
+class="btn btn-success btn-lg">
+
+Get AI Crop Recommendation
+
+</button>
+
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="text-center">
+
+<h1 class="text-success">
+
+🌱 KILIMOAI Recommendation
+
+</h1>
+
+
+<div class="card shadow mt-4">
+
+<div class="card-body">
+
+<h3>
+
+Based on your farm conditions,
+KILIMOAI recommends:
+
+</h3>
+
+
+<h1 class="text-success">
+
+{{ crop }}
+
+</h1>
+
+
+<p>
+
+The recommendation was generated using
+the KILIMOAI machine learning crop
+recommendation model.
+
+</p>
+
+
+<a
+href="{{ url_for('farm_data') }}"
+class="btn btn-success">
+
+Try Another Farm
+
+</a>
+
+
+<a
+href="{{ url_for('dashboard') }}"
+class="btn btn-primary">
+
+Go to Dashboard
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

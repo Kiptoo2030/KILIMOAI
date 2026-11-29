@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="result-panel">
+	<div class="result-mark">&#10003;</div>
+	<p class="eyebrow">Recommendation ready</p>
+	<h1>Your farm is best suited for</h1>
+	<div class="crop-name">{{ crop }}</div>
+	<p class="result-copy">
+		This recommendation was generated from your soil nutrients and local
+		growing conditions using the KILIMOAI crop model.
+	</p>
+	<div class="result-actions">
+		<a href="{{ url_for('farm_data') }}" class="btn btn-success">Try another farm</a>
+		<a href="{{ url_for('dashboard') }}" class="btn btn-outline-success">View dashboard</a>
+	</div>
+</section>
+{% endblock %}

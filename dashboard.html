@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="dashboard-intro">
+	<div>
+		<p class="eyebrow mb-2">Your farm workspace</p>
+		<h1>Welcome, {{ user.full_name }}</h1>
+		<p class="muted mb-0">{{ user.location or 'Location not set' }}</p>
+	</div>
+	<a href="{{ url_for('farm_data') }}" class="btn btn-success">New recommendation</a>
+</div>
+
+
+<div class="row mt-4">
+
+
+<div class="col-md-4">
+
+<div class="card metric-card text-center shadow-sm">
+
+<div class="card-body">
+
+<div class="metric-value">{{ records|length }}</div>
+<p class="metric-label">Farm records</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="col-md-4">
+
+<div class="card metric-card text-center shadow-sm">
+
+<div class="card-body">
+
+<div class="metric-value">&#127806;</div>
+<p class="metric-label">Crop recommendations</p>
+
+<a
+href="{{ url_for('farm_data') }}"
+class="btn btn-success">
+
+Get Recommendation
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="col-md-4">
+
+<div class="card metric-card text-center shadow-sm">
+
+<div class="card-body">
+
+<div class="metric-value">&#128300;</div>
+<p class="metric-label">Disease detection</p>
+
+<a
+href="{{ url_for('disease_detection') }}"
+class="btn btn-warning">
+
+Detect Disease
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+
+</div>
+
+
+<div class="section-heading">
+	<h2 class="mb-0">Recent recommendations</h2>
+	<a href="{{ url_for('crop_recommendation') }}" class="muted">View all</a>
+</div>
+
+
+<div class="card shadow-sm">
+<div class="table-responsive">
+<table class="table mb-0">
+
+<thead>
+
+<tr>
+
+<th>Temperature</th>
+
+<th>Rainfall</th>
+
+<th>pH</th>
+
+<th>Recommended Crop</th>
+
+</tr>
+
+</thead>
+
+
+<tbody>
+
+{% for record in records|reverse %}
+
+<tr>
+
+<td>
+
+{{ record.temperature }}
+
+</td>
+
+<td>
+
+{{ record.rainfall }}
+
+</td>
+
+<td>
+
+{{ record.ph }}
+
+</td>
+
+<td class="text-success">
+
+<strong>
+
+{{ record.recommended_crop }}
+
+</strong>
+
+</td>
+
+</tr>
+
+{% else %}
+<tr><td colspan="4" class="empty-state">Your recommendations will appear here after your first farm analysis.</td></tr>
+{% endfor %}
+
+</tbody>
+
+</table>
+</div>
+</div>
+
+{% endblock %}

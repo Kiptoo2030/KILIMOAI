@@ -15,6 +15,7 @@ from werkzeug.security import (
 )
 
 import joblib
+import gzip
 from pathlib import Path
 
 
@@ -45,13 +46,13 @@ db = SQLAlchemy(app)
 # LOAD MACHINE LEARNING MODEL
 # -------------------------------------------------
 
-BASE_DIR = Path(__file__).resolve().parent
-MODEL_PATH = BASE_DIR / "models" / "crop_recommendation_model.pkl"
+MODEL_PATH = BASE_DIR / "models" / "crop_recommendation_model.pkl.gz"
 
 crop_model = None
 
 if MODEL_PATH.exists():
-    crop_model = joblib.load(MODEL_PATH)
+    with gzip.open(MODEL_PATH, "rb") as model_file:
+        crop_model = joblib.load(model_file)
 
 
 # -------------------------------------------------

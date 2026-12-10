@@ -29,3 +29,4 @@ wcwidth==0.8.2
 Werkzeug==3.1.8
 gunicorn
 psycopg[binary]>=3.2
+psycopg2-binary==2.9.11

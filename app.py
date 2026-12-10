@@ -41,15 +41,25 @@ app = Flask(
     static_folder=str(BASE_DIR)
 )
 
-# SECRET KEY
+# =================================================
+# SECRET KEY CONFIGURATION
+# =================================================
+
 secret_key = os.environ.get("SECRET_KEY")
 
+if secret_key:
+    secret_key = secret_key.strip()
+
 if not secret_key:
-    if os.environ.get("RENDER"):
-        raise RuntimeError("SECRET_KEY missing from Render.")
-    secret_key = "local-development-only-change-this-key"
+    logger.critical(
+        "SECRET_KEY NOT FOUND. "
+        "Check Environment Variables on Render Web Service."
+    )
+    raise RuntimeError("SECRET_KEY missing from Render.")
 
 app.config["SECRET_KEY"] = secret_key
+
+logger.info("SECRET_KEY successfully loaded.")
 
 # DATABASE CONFIGURATION
 database_url = os.environ.get("DATABASE_URL", "").strip()
